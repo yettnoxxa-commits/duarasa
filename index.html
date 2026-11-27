@@ -1,234 +1,1048 @@
-<!doctype html>
-<html lang="id" class="no-js">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f8fc">
-    <meta name="description" content="Portofolio Muhammad Firza, mahasiswa Sistem Informasi dan teknisi komputer dengan pengalaman praktik di bidang hardware, jaringan, dan web.">
-    <title>Muhammad Firza — Mahasiswa Sistem Informasi & Teknisi Komputer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
-  </head>
-  <body>
-    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
-    <a class="skip-link" href="#main">Lewati ke konten utama</a>
-    <header class="site-header">
-      <nav class="nav container" aria-label="Navigasi utama">
-        <a class="brand" href="#home" aria-label="Muhammad Firza, ke beranda">
-          <span class="brand-mark">MF</span>
-          <span>Muhammad Firza</span>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dua Rasa – Dimsum Mentai Original</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chili:   '#D9381E',
+            mentai:  '#FF7A00',
+            cream:   '#FFF8F0',
+            darkbrown:'#2B1B17',
+            softbrown:'#5C3317',
+          },
+          fontFamily: {
+            sans:    ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Base ── */
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { background-color: #FFF8F0; color: #2B1B17; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+    :root {
+      --page-bg: #FFF8F0;
+      --surface: #ffffff;
+      --surface-soft: #FFF8F0;
+      --text: #2B1B17;
+    }
+    html.dark {
+      --page-bg: #17120f;
+      --surface: #241c18;
+      --surface-soft: #1d1714;
+      --text: #fff7ed;
+      color-scheme: dark;
+    }
+    body { background: var(--page-bg); color: var(--text); transition: background-color .25s ease, color .25s ease; }
+    html.dark #navbar,
+    html.dark #mobile-menu { background: rgba(36,28,24,.96); border-color: rgba(255,122,0,.14); }
+    html.dark .bg-cream { background-color: var(--surface-soft) !important; }
+    html.dark .bg-white { background-color: var(--surface) !important; }
+    html.dark .text-darkbrown { color: var(--text) !important; }
+    html.dark .text-darkbrown\/70 { color: rgba(255,247,237,.72) !important; }
+    html.dark .text-darkbrown\/60 { color: rgba(255,247,237,.62) !important; }
+    html.dark .text-darkbrown\/55 { color: rgba(255,247,237,.58) !important; }
+    html.dark .text-darkbrown\/50 { color: rgba(255,247,237,.52) !important; }
+    html.dark .text-darkbrown\/40 { color: rgba(255,247,237,.42) !important; }
+    html.dark .text-darkbrown\/30 { color: rgba(255,247,237,.32) !important; }
+    html.dark .border-orange-100,
+    html.dark .border-orange-200 { border-color: rgba(255,122,0,.18) !important; }
+    html.dark .bg-orange-100 { background-color: rgba(255,122,0,.14) !important; }
+    html.dark .bg-orange-50 { background-color: rgba(255,122,0,.12) !important; }
+    html.dark .location-map { background: radial-gradient(ellipse at 15% 15%, rgba(255,122,0,.12), transparent 48%), radial-gradient(ellipse at 90% 90%, rgba(217,56,30,.1), transparent 50%), #241c18; }
+    html.dark .float-badge.bg-white,
+    html.dark .location-card.bg-white,
+    html.dark .menu-card.bg-white,
+    html.dark .cart-row.bg-white { background-color: var(--surface) !important; }
+    html.dark input,
+    html.dark select,
+    html.dark textarea { color: var(--text); background-color: var(--surface-soft); }
+    html.dark #cart-panel,
+    html.dark #cart-footer,
+    html.dark #cart-panel header,
+    html.dark #cart-panel > div { border-color: rgba(255,122,0,.14); }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #FF7A00; outline-offset: 3px; }
+
+    /* ── Navbar ── */
+    #navbar { transition: box-shadow .3s; }
+    #navbar.scrolled { box-shadow: 0 4px 24px rgba(43,27,23,.12); }
+
+    /* ── Hero gradient blob ── */
+    .hero-blob {
+      background: radial-gradient(ellipse at 60% 50%, rgba(255,122,0,.18) 0%, transparent 70%),
+                  radial-gradient(ellipse at 20% 80%, rgba(217,56,30,.12) 0%, transparent 60%);
+    }
+
+    /* ── Cart overlay ── */
+    #cart-overlay { transition: opacity .3s; }
+    #cart-panel  { transition: transform .35s cubic-bezier(.4,0,.2,1); }
+    #cart-panel.open { transform: translateX(0) !important; }
+
+    /* ── Filter btn ── */
+    .filter-btn { transition: background .2s, color .2s, box-shadow .2s; }
+    .filter-btn.active { background: #D9381E; color: #fff; box-shadow: 0 4px 14px rgba(217,56,30,.4); }
+
+    /* ── Scroll-reveal ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Menu card hover ── */
+    .menu-card.reveal { transition: opacity .6s ease, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+    .menu-card:hover, .menu-card:focus-within {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 20px 40px rgba(43,27,23,.14);
+    }
+    .menu-card img { transition: transform .4s ease; }
+    .menu-card:hover img, .menu-card:focus-within img { transform: scale(1.04); }
+
+    /* ── Float badge ── */
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .float-badge { animation: float 3s ease-in-out infinite; }
+
+    /* ── Torch flame shimmer on hero image ── */
+    @keyframes shimmer { 0%{opacity:.6} 50%{opacity:1} 100%{opacity:.6} }
+    .torch-shimmer { animation: shimmer 2.5s ease-in-out infinite; }
+
+    /* ── Testimonial card ── */
+    .testi-card { transition: transform .25s; }
+    .testi-card:hover { transform: scale(1.03); }
+
+    /* ── Location cards ── */
+    .location-card {
+      border: 1px solid rgba(217,56,30,.08);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .location-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217,56,30,.2);
+      box-shadow: 0 18px 36px rgba(43,27,23,.1);
+    }
+    .location-map {
+      background: radial-gradient(ellipse at 15% 15%, rgba(255,122,0,.16), transparent 48%),
+                  radial-gradient(ellipse at 90% 90%, rgba(217,56,30,.12), transparent 50%),
+                  #fff;
+    }
+    .location-map a { transition: transform .2s ease, box-shadow .2s ease; }
+    .location-map a:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(217,56,30,.25); }
+
+    /* ── Qty button ── */
+    .qty-btn { transition: background .15s; }
+    .qty-btn:hover { background: #FF7A00; color: #fff; }
+
+    /* scrollbar for cart */
+    #cart-items::-webkit-scrollbar { width: 4px; }
+    #cart-items::-webkit-scrollbar-thumb { background: #D9381E55; border-radius: 99px; }
+
+    /* mobile nav overlay */
+    #mobile-menu { transition: max-height .35s ease, opacity .35s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-darkbrown">
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-cream/95 backdrop-blur-md border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-2 font-heading font-black text-2xl text-chili select-none">
+      <span class="text-3xl">🥟</span>
+      <span>Dua<span class="text-mentai">Rasa</span></span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-7 font-semibold text-sm text-darkbrown/80">
+      <li><a href="#hero"    class="hover:text-chili transition-colors">Beranda</a></li>
+      <li><a href="#menu"    class="hover:text-chili transition-colors">Menu</a></li>
+      <li><a href="#promo"   class="hover:text-chili transition-colors">Promo Spesial</a></li>
+      <li><a href="#about"   class="hover:text-chili transition-colors">Tentang Kami</a></li>
+      <li><a href="#location"class="hover:text-chili transition-colors">Lokasi</a></li>
+    </ul>
+
+    <!-- Right side -->
+    <div class="flex items-center gap-3">
+      <!-- Theme toggle -->
+      <button id="theme-toggle" type="button" aria-label="Ganti tema"
+              class="p-2.5 rounded-xl bg-orange-100 hover:bg-orange-200 transition-colors text-lg"
+              title="Ganti tema">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+
+      <!-- Cart icon -->
+      <button id="cart-toggle" aria-label="Keranjang Belanja"
+              class="relative p-2.5 rounded-xl bg-orange-100 hover:bg-orange-200 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-chili" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <span id="cart-badge"
+              class="absolute -top-1 -right-1 bg-chili text-white text-[10px] font-black rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 hidden">0</span>
+      </button>
+
+      <!-- CTA -->
+      <a href="#menu"
+         class="hidden sm:inline-flex items-center gap-1.5 bg-chili hover:bg-red-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition-colors shadow-md shadow-chili/30">
+        🛒 Pesan Sekarang
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="hamburger" class="md:hidden p-2 rounded-xl bg-orange-100 hover:bg-orange-200 transition-colors" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" id="ham-icon" class="w-5 h-5 text-darkbrown" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden bg-cream border-t border-orange-100 px-4 pb-4">
+    <ul class="flex flex-col gap-1 pt-3 font-semibold text-sm">
+      <li><a href="#hero"     class="block py-2.5 px-3 rounded-xl hover:bg-orange-100 hover:text-chili transition-colors" onclick="closeMobileMenu()">Beranda</a></li>
+      <li><a href="#menu"     class="block py-2.5 px-3 rounded-xl hover:bg-orange-100 hover:text-chili transition-colors" onclick="closeMobileMenu()">Menu</a></li>
+      <li><a href="#promo"    class="block py-2.5 px-3 rounded-xl hover:bg-orange-100 hover:text-chili transition-colors" onclick="closeMobileMenu()">Promo Spesial</a></li>
+      <li><a href="#about"    class="block py-2.5 px-3 rounded-xl hover:bg-orange-100 hover:text-chili transition-colors" onclick="closeMobileMenu()">Tentang Kami</a></li>
+      <li><a href="#location" class="block py-2.5 px-3 rounded-xl hover:bg-orange-100 hover:text-chili transition-colors" onclick="closeMobileMenu()">Lokasi</a></li>
+      <li class="pt-2"><a href="#menu" class="block text-center bg-chili text-white py-2.5 px-3 rounded-xl font-bold" onclick="closeMobileMenu()">🛒 Pesan Sekarang</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section id="hero" class="hero-blob pt-24 pb-16 md:pt-28 md:pb-24 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Left copy -->
+    <div class="space-y-6">
+      <!-- Promo badge -->
+      <div id="promo" class="inline-flex items-center gap-2 bg-mentai/15 border border-mentai/40 text-mentai font-bold text-sm px-4 py-2 rounded-full">
+        🔥 MENU FAVORIT: Dimsum Mentai Original
+      </div>
+
+      <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-darkbrown leading-[1.1]">
+        Perpaduan Sempurna Gurihnya Dimsum &amp;
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-chili to-mentai"> Lumer Saus Mentai!</span>
+      </h1>
+
+      <p class="text-darkbrown/70 text-lg leading-relaxed max-w-lg">
+        Dibuat <strong class="text-chili">fresh setiap hari</strong> dengan daging ayam pilihan dan saus mentai spesial yang di-<em>torch</em> sempurna.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a href="#menu"
+           class="inline-flex items-center gap-2 bg-chili hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-chili/35 transition-all hover:scale-105 active:scale-95">
+          🥟 Lihat Menu
         </a>
-        <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-menu">
-          <span></span><span></span><span></span>
-        </button>
-        <div class="nav-panel" id="primary-menu">
-          <ul class="nav-links">
-            <li><a href="#about">Tentang</a></li>
-            <li><a href="#journey">Pendidikan &amp; Pengalaman</a></li>
-            <li><a href="#skills">Keahlian</a></li>
-            <li><a href="#projects">Proyek</a></li>
-            <li><a href="#contact">Kontak</a></li>
-          </ul>
-          <button class="theme-toggle" type="button" aria-label="Aktifkan tema gelap" title="Ganti tema">
-            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg>
-          </button>
-        </div>
-      </nav>
-    </header>
+        <a href="https://wa.me/628811419600?text=Halo%20Dua%20Rasa!%20Saya%20mau%20pesan%20Dimsum%20Mentai%20Original%20(isi%205)%20Rp%2015.000"
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-green-500/35 transition-all hover:scale-105 active:scale-95">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.86L.057 23.57a.5.5 0 00.611.611l5.763-1.509A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.967 0-3.805-.538-5.385-1.473l-.385-.23-3.993 1.045 1.062-3.88-.252-.402A9.961 9.961 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Klaim Promo via WA
+        </a>
+      </div>
 
-    <main id="main">
-      <section class="hero section" id="home">
-        <div class="container hero-grid">
-          <div class="hero-copy" data-reveal-group="hero">
-            <span class="eyebrow reveal"><span class="status-dot"></span> Terbuka untuk kesempatan magang &amp; kerja</span>
-            <p class="hello reveal">Halo, saya</p>
-            <h1 class="reveal">Muhammad <span>Firza.</span></h1>
-            <p class="hero-role reveal">
-              <span>Mahasiswa Sistem Informasi <span class="role-divider">|</span> Teknisi Komputer</span>
-              <span class="typing-role"><span id="typing-text" aria-hidden="true">Web Developer</span><span class="typing-caret" aria-hidden="true"></span></span>
-              <span class="visually-hidden">Keahlian: Web Developer, UI/UX Designer, Frontend Enthusiast.</span>
-            </p>
-            <p class="hero-description reveal">Menggabungkan pengalaman praktik hardware dan jaringan dengan semangat belajar pengembangan sistem informasi. Siap bertumbuh dan berkontribusi di dunia IT.</p>
-            <div class="hero-actions">
-              <a class="button button-primary reveal" href="#projects">Lihat Proyek <span aria-hidden="true">↗</span></a>
-              <a class="button button-secondary reveal" href="#contact">Hubungi Saya</a>
+      <!-- Social proof -->
+      <div class="flex items-center gap-4 pt-2">
+        <div class="flex -space-x-3">
+          <img src="https://i.pravatar.cc/40?img=1" class="w-9 h-9 rounded-full border-2 border-cream" alt="Customer"/>
+          <img src="https://i.pravatar.cc/40?img=5" class="w-9 h-9 rounded-full border-2 border-cream" alt="Customer"/>
+          <img src="https://i.pravatar.cc/40?img=9" class="w-9 h-9 rounded-full border-2 border-cream" alt="Customer"/>
+        </div>
+        <div class="text-sm">
+          <span class="font-bold text-darkbrown">500+ pelanggan</span>
+          <span class="text-darkbrown/60"> puas minggu ini</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right image stack -->
+    <div class="relative flex justify-center items-center">
+      <!-- Main food image -->
+      <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl shadow-chili/20 w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+        <img
+          src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&q=80"
+          alt="Dimsum Mentai Dua Rasa"
+          class="w-full h-full object-cover"
+          onerror="this.src='https://images.unsplash.com/photo-1529042410759-befb1204b468?w=800&q=80'"
+        />
+        <!-- Overlay gradient -->
+        <div class="absolute inset-0 bg-gradient-to-t from-darkbrown/40 via-transparent to-transparent"></div>
+        <!-- Torch shimmer -->
+        <div class="absolute inset-0 torch-shimmer bg-gradient-to-br from-mentai/10 to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Floating badge: Rating -->
+      <div class="float-badge absolute -left-4 top-10 bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-2 z-20 border border-orange-100">
+        <span class="text-2xl">⭐</span>
+        <div>
+          <div class="font-heading font-black text-darkbrown text-lg leading-none">4.9/5</div>
+          <div class="text-xs text-darkbrown/50 font-medium">Rating Pelanggan</div>
+        </div>
+      </div>
+
+      <!-- Floating badge: Halal -->
+      <div class="float-badge absolute -right-2 bottom-12 bg-green-50 border border-green-200 rounded-2xl shadow-xl px-4 py-3 flex items-center gap-2 z-20" style="animation-delay:.8s">
+        <span class="text-2xl">✅</span>
+        <div>
+          <div class="font-heading font-black text-green-700 text-sm leading-none">100% HALAL</div>
+          <div class="text-xs text-green-600/70 font-medium">Dijamin Terjaga</div>
+        </div>
+      </div>
+
+      <!-- Floating badge: Fresh daily -->
+      <div class="float-badge absolute left-8 -bottom-4 bg-orange-50 border border-orange-200 rounded-2xl shadow-xl px-4 py-2.5 flex items-center gap-2 z-20" style="animation-delay:1.4s">
+        <span class="text-xl">🔥</span>
+        <div class="font-bold text-mentai text-sm">Fresh Tiap Hari</div>
+      </div>
+
+      <!-- Decorative circles -->
+      <div class="absolute -top-8 -right-8 w-48 h-48 bg-mentai/10 rounded-full blur-3xl -z-10"></div>
+      <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-chili/10 rounded-full blur-3xl -z-10"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     WHY DUA RASA
+═══════════════════════════════════════════ -->
+<section id="about" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-bold text-mentai tracking-widest uppercase">Kenapa Kami?</span>
+      <h2 class="font-heading font-black text-3xl sm:text-4xl text-darkbrown mt-2">Keunggulan <span class="text-chili">Dua Rasa</span></h2>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6">
+      <!-- Feature 1 -->
+      <div class="reveal bg-cream rounded-2xl p-7 shadow-md hover:shadow-xl transition-shadow text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">🌿</div>
+        <h3 class="font-heading font-black text-xl text-darkbrown mb-2">Fresh &amp; Halal</h3>
+        <p class="text-darkbrown/60 text-sm leading-relaxed">Dibuat dari daging ayam segar setiap hari, tanpa bahan pengawet, 100% halal dan terjamin kebersihannya.</p>
+      </div>
+      <!-- Feature 2 -->
+      <div class="reveal bg-cream rounded-2xl p-7 shadow-md hover:shadow-xl transition-shadow text-center" style="transition-delay:.1s">
+        <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">🔥</div>
+        <h3 class="font-heading font-black text-xl text-darkbrown mb-2">Saus Mentai Melimpah</h3>
+        <p class="text-darkbrown/60 text-sm leading-relaxed">Saus mentai autentik yang di-<em>torch</em> langsung di atas dimsum — gurih, creamy, dan bikin ketagihan.</p>
+      </div>
+      <!-- Feature 3 -->
+      <div class="reveal bg-cream rounded-2xl p-7 shadow-md hover:shadow-xl transition-shadow text-center" style="transition-delay:.2s">
+        <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">💰</div>
+        <h3 class="font-heading font-black text-xl text-darkbrown mb-2">Harga Ramah Kantong</h3>
+        <p class="text-darkbrown/60 text-sm leading-relaxed">Dimsum satuan Rp 7.000 atau paket 4 pcs plus gratis minuman hanya Rp 16.000.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     MENU SECTION
+═══════════════════════════════════════════ -->
+<section id="menu" class="py-16 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10 reveal">
+      <span class="text-sm font-bold text-mentai tracking-widest uppercase">Menu Kami</span>
+      <h2 class="font-heading font-black text-3xl sm:text-4xl text-darkbrown mt-2">Dimsum Mentai <span class="text-chili">Original</span></h2>
+      <p class="text-darkbrown/60 mt-2 max-w-md mx-auto">Dimsum mentai original, paket hemat, serta Es Leci dan Es Jeruk.</p>
+    </div>
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="menu-card reveal bg-white rounded-2xl shadow-lg overflow-hidden" data-category="dimsum">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80"
+               alt="Paket 4 dimsum mentai original dengan minuman gratis"
+               class="w-full h-44 object-cover"
+               onerror="this.src='https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500&q=80'" />
+          <span class="absolute top-3 left-3 bg-chili text-white text-xs font-bold px-2.5 py-1 rounded-full">🎁 PAKET HEMAT</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-heading font-black text-darkbrown text-base leading-tight mb-1">Paket 4 Dimsum + Free Drink</h3>
+          <p class="text-darkbrown/55 text-xs mb-3 leading-relaxed">4 pcs dimsum mentai original dan gratis Es Leci atau Es Jeruk.</p>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-heading font-black text-chili text-xl">Rp 16.000</span>
+            <button class="add-to-cart bg-chili hover:bg-red-700 text-white text-[10px] sm:text-xs font-bold px-2.5 py-2 rounded-xl transition-all hover:scale-105 active:scale-95 shadow shadow-chili/30 whitespace-nowrap"
+              data-id="bundle" data-name="Paket 4 Dimsum Mentai Original + Free Drink" data-price="16000" data-unit-label="paket">
+              + Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal bg-white rounded-2xl shadow-lg overflow-hidden" data-category="dimsum">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80"
+               alt="Dimsum mentai original isi 4"
+               class="w-full h-44 object-cover"
+               onerror="this.src='https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500&q=80'" />
+          <span class="absolute top-3 left-3 bg-mentai text-white text-xs font-bold px-2.5 py-1 rounded-full">🥟 ORIGINAL</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-heading font-black text-darkbrown text-base leading-tight mb-1">Dimsum Mentai Original (4 Pcs)</h3>
+          <p class="text-darkbrown/55 text-xs mb-3 leading-relaxed">4 pcs dimsum ayam lembut dengan saus mentai gurih.</p>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-heading font-black text-chili text-xl">Rp 7.000</span>
+            <button class="add-to-cart bg-chili hover:bg-red-700 text-white text-[10px] sm:text-xs font-bold px-2.5 py-2 rounded-xl transition-all hover:scale-105 active:scale-95 shadow shadow-chili/30 whitespace-nowrap"
+              data-id="original-4pcs" data-name="Dimsum Mentai Original (4 Pcs)" data-price="7000" data-unit-label="4 pcs">
+              + Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal bg-white rounded-2xl shadow-lg overflow-hidden" data-category="minuman">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80"
+               alt="Es Leci"
+               class="w-full h-44 object-cover"
+               onerror="this.src='https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80'" />
+          <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">🧊 MINUMAN</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-heading font-black text-darkbrown text-base leading-tight mb-1">Es Leci</h3>
+          <p class="text-darkbrown/55 text-xs mb-3 leading-relaxed">Minuman leci dingin yang menyegarkan.</p>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-heading font-black text-chili text-xl">Rp 5.000</span>
+            <button class="add-to-cart bg-chili hover:bg-red-700 text-white text-[10px] sm:text-xs font-bold px-2.5 py-2 rounded-xl transition-all hover:scale-105 active:scale-95 shadow shadow-chili/30 whitespace-nowrap"
+              data-id="es-leci" data-name="Es Leci" data-price="5000" data-unit-label="gelas">
+              + Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal bg-white rounded-2xl shadow-lg overflow-hidden" data-category="minuman">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=500&q=80"
+               alt="Es Jeruk"
+               class="w-full h-44 object-cover"
+               onerror="this.src='https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80'" />
+          <span class="absolute top-3 left-3 bg-orange-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🍊 MINUMAN</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-heading font-black text-darkbrown text-base leading-tight mb-1">Es Jeruk</h3>
+          <p class="text-darkbrown/55 text-xs mb-3 leading-relaxed">Es jeruk segar, pas untuk menemani dimsum.</p>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-heading font-black text-chili text-xl">Rp 5.000</span>
+            <button class="add-to-cart bg-chili hover:bg-red-700 text-white text-[10px] sm:text-xs font-bold px-2.5 py-2 rounded-xl transition-all hover:scale-105 active:scale-95 shadow shadow-chili/30 whitespace-nowrap"
+              data-id="es-jeruk" data-name="Es Jeruk" data-price="5000" data-unit-label="gelas">
+              + Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     PROMO SPESIAL BANNER
+═══════════════════════════════════════════ -->
+<section class="py-14 bg-gradient-to-br from-chili via-red-700 to-mentai text-white overflow-hidden relative">
+  <div class="absolute inset-0 opacity-10 pointer-events-none select-none flex items-center justify-center text-[12rem] font-black leading-none">🥟</div>
+  <div class="relative max-w-4xl mx-auto px-4 text-center reveal">
+    <div class="inline-block bg-white/20 rounded-full px-4 py-1.5 text-sm font-bold mb-5 backdrop-blur-sm">🥟 MENU FAVORIT</div>
+    <h2 class="font-heading font-black text-4xl sm:text-5xl mb-4 leading-tight">
+      Paket 4 Dimsum + Free Drink<br/><span class="text-yellow-300">Rp 16.000</span>
+    </h2>
+    <p class="text-white/80 text-lg mb-8 max-w-lg mx-auto">
+      Nikmati 4 pcs dimsum mentai original dan pilih Es Leci atau Es Jeruk gratis. Dimsum satuan tersedia Rp 7.000.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <button class="add-to-cart bg-white text-chili hover:bg-yellow-50 font-black px-7 py-3.5 rounded-2xl shadow-xl transition-all hover:scale-105 active:scale-95"
+        data-id="bundle" data-name="Paket 4 Dimsum Mentai Original + Free Drink" data-price="16000" data-unit-label="paket">
+        🛒 Tambah ke Keranjang
+      </button>
+      <a href="https://wa.me/628811419600?text=Halo%20Dua%20Rasa!%20Saya%20mau%20pesan%20Paket%204%20Dimsum%20Mentai%20Original%20%2B%20free%20drink%20Rp%2016.000.%20Pilihan%20minuman%3A"
+         target="_blank" rel="noopener"
+         class="bg-green-400 hover:bg-green-300 text-white font-black px-7 py-3.5 rounded-2xl shadow-xl transition-all hover:scale-105 active:scale-95">
+        💬 Pesan via WA Langsung
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONI
+═══════════════════════════════════════════ -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-bold text-mentai tracking-widest uppercase">Kata Mereka</span>
+      <h2 class="font-heading font-black text-3xl sm:text-4xl text-darkbrown mt-2">Testimoni <span class="text-chili">Pelanggan</span></h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-6">
+
+      <div class="testi-card reveal bg-cream rounded-2xl p-6 shadow-md">
+        <div class="flex items-center gap-1 text-yellow-400 mb-3">★★★★★</div>
+        <p class="text-darkbrown/70 text-sm leading-relaxed mb-4">
+          "Paket 4 dimsum plus minuman gratisnya pas banget. Saus mentainya gurih dan creamy! 🔥"
+        </p>
+        <div class="flex items-center gap-3">
+          <img src="https://i.pravatar.cc/40?img=12" class="w-10 h-10 rounded-full" alt="Rina"/>
+          <div>
+            <div class="font-bold text-sm text-darkbrown">Rina M.</div>
+            <div class="text-xs text-darkbrown/50">Mahasiswi, Bandung</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal bg-cream rounded-2xl p-6 shadow-md" style="transition-delay:.1s">
+        <div class="flex items-center gap-1 text-yellow-400 mb-3">★★★★★</div>
+        <p class="text-darkbrown/70 text-sm leading-relaxed mb-4">
+          "Dimsum mentainya lembut, sausnya creamy, dan paling enak dimakan hangat. Bakal order lagi!"
+        </p>
+        <div class="flex items-center gap-3">
+          <img src="https://i.pravatar.cc/40?img=25" class="w-10 h-10 rounded-full" alt="Budi"/>
+          <div>
+            <div class="font-bold text-sm text-darkbrown">Budi S.</div>
+            <div class="text-xs text-darkbrown/50">Karyawan Swasta</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal bg-cream rounded-2xl p-6 shadow-md" style="transition-delay:.2s">
+        <div class="flex items-center gap-1 text-yellow-400 mb-3">★★★★★</div>
+        <p class="text-darkbrown/70 text-sm leading-relaxed mb-4">
+          "Dimsum satuannya enak, saus mentainya gurih. Es Leci-nya juga segar! Udah order 3x minggu ini! 😍"
+        </p>
+        <div class="flex items-center gap-3">
+          <img src="https://i.pravatar.cc/40?img=47" class="w-10 h-10 rounded-full" alt="Sari"/>
+          <div>
+            <div class="font-bold text-sm text-darkbrown">Sari W.</div>
+            <div class="text-xs text-darkbrown/50">Food Blogger</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     LOKASI & JAM BUKA
+═══════════════════════════════════════════ -->
+<section id="location" class="py-16 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 reveal">
+      <span class="text-sm font-bold text-mentai tracking-widest uppercase">Temukan Kami</span>
+      <h2 class="font-heading font-black text-3xl sm:text-4xl text-darkbrown mt-2">Lokasi <span class="text-chili">Outlet</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+
+      <!-- Info cards -->
+      <div class="space-y-5">
+        <div class="location-card reveal bg-white rounded-2xl p-6 shadow-md flex gap-4 items-start">
+          <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">📍</div>
+          <div>
+            <h3 class="font-bold text-darkbrown mb-1">Alamat Outlet</h3>
+            <p class="text-darkbrown/60 text-sm">Jl. Cagar Alam Gg. Damai 2,<br/>Depok</p>
+          </div>
+        </div>
+
+        <div class="location-card reveal bg-white rounded-2xl p-6 shadow-md flex gap-4 items-start" style="transition-delay:.1s">
+          <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🕐</div>
+          <div>
+            <h3 class="font-bold text-darkbrown mb-1">Jam Operasional</h3>
+            <div class="text-sm text-darkbrown/60 space-y-1">
+              <div class="flex justify-between gap-8"><span>Senin – Jumat</span><span class="font-semibold text-darkbrown">10.00 – 21.00 WIB</span></div>
+              <div class="flex justify-between gap-8"><span>Sabtu – Minggu</span><span class="font-semibold text-darkbrown">09.00 – 22.00 WIB</span></div>
             </div>
-            <div class="hero-meta reveal">
-              <span><span class="meta-icon">⌖</span> Depok, Indonesia</span>
-              <span><span class="meta-icon">▤</span> Sistem Informasi — Semester 1</span>
-            </div>
-          </div>
-          <div class="hero-visual reveal" aria-label="Foto profil Muhammad Firza">
-            <div class="visual-orbit orbit-one"></div>
-            <div class="visual-orbit orbit-two"></div>
-            <div class="portrait-card">
-              <div class="portrait-top"><span class="portrait-label">KENALAN, YUK!</span><span class="portrait-dots">•••</span></div>
-              <div class="portrait-avatar">
-                <img src="profile.jpg" alt="Muhammad Firza, mahasiswa Sistem Informasi dan teknisi komputer">
-              </div>
-              <div class="portrait-caption">
-                <div><strong>Calon problem solver.</strong><span>Teknisi di lapangan, pembelajar di kelas.</span></div>
-                <span class="caption-arrow" aria-hidden="true">↗</span>
-              </div>
-              <span class="floating-chip chip-hardware"><span>⌘</span> Hardware</span>
-              <span class="floating-chip chip-code"><span>&lt;/&gt;</span> Sistem</span>
-            </div>
-            <span class="visual-spark spark-one">✳</span><span class="visual-spark spark-two">✳</span>
           </div>
         </div>
-        <a class="scroll-hint" href="#about"><span></span> Gulir untuk mengenal saya</a>
-      </section>
 
-      <section class="section about-section" id="about">
-        <div class="container about-grid">
-          <div class="section-heading">
-            <p class="eyebrow reveal">01 — TENTANG SAYA</p>
-            <h2 class="reveal">Berangkat dari rasa ingin tahu, <span>terus berkembang.</span></h2>
-          </div>
-          <div class="about-content">
-            <p class="reveal">Saya adalah mahasiswa semester 1 Sistem Informasi di Universitas Bina Sarana Informatika (BSI), dengan bekal pendidikan Teknik Komputer dan Jaringan dari SMK Citra Negara.</p>
-            <p class="reveal">Sejak kelas 2 SMK, saya mendapat pengalaman praktik kerja lapangan di Service Komputer AJC. Di sana saya terbiasa menangani troubleshooting, perakitan PC, instalasi sistem operasi, dan perawatan perangkat secara langsung.</p>
-            <p class="reveal">Pengalaman tersebut membuat saya tertarik memahami teknologi dari dua sisi: bagaimana perangkat dan jaringan bekerja, serta bagaimana sistem informasi dapat membantu menyelesaikan kebutuhan sehari-hari. Saya senang terus belajar dan siap mengambil tantangan baru di bidang IT.</p>
-            <a class="text-link reveal" href="#contact">Mari terhubung <span aria-hidden="true">↗</span></a>
+        <div class="location-card reveal bg-white rounded-2xl p-6 shadow-md flex gap-4 items-start" style="transition-delay:.2s">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">📞</div>
+          <div>
+            <h3 class="font-bold text-darkbrown mb-1">Kontak &amp; Pesan</h3>
+            <a href="https://wa.me/628811419600" target="_blank" rel="noopener"
+               class="text-green-600 font-bold hover:underline text-sm">08811419600 (WhatsApp)</a>
+            <p class="text-xs text-darkbrown/50 mt-1">Balas dalam &lt; 5 menit ⚡</p>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="section journey-section" id="journey">
-        <div class="container">
-          <div class="section-heading centered">
-            <p class="eyebrow reveal">02 — PERJALANAN SAYA</p>
-            <h2 class="reveal">Pendidikan &amp; <span>pengalaman.</span></h2>
-            <p class="section-intro reveal">Setiap langkah memberi bekal baru untuk memahami teknologi dengan lebih baik.</p>
-          </div>
-          <div class="timeline">
-            <article class="timeline-item reveal">
-              <span class="timeline-marker"><span></span></span>
-              <div class="timeline-date">2026 — SEKARANG</div>
-              <div class="timeline-card">
-                <span class="timeline-type">PENDIDIKAN</span>
-                <h3>Universitas Bina Sarana Informatika (BSI)</h3>
-                <p class="timeline-subtitle">Mahasiswa Sistem Informasi · Semester 1</p>
-                <p>Memulai perjalanan di bidang sistem informasi, mempelajari bagaimana teknologi, data, dan proses bisnis dapat dirangkai menjadi solusi.</p>
-              </div>
-            </article>
-            <article class="timeline-item reveal">
-              <span class="timeline-marker"><span></span></span>
-              <div class="timeline-date">SEJAK KELAS 2 SMK</div>
-              <div class="timeline-card">
-                <span class="timeline-type">PENGALAMAN PRAKTIK KERJA LAPANGAN</span>
-                <h3>Service Komputer AJC</h3>
-                <p class="timeline-subtitle">Praktik Kerja Lapangan (PKL)</p>
-                <p>Menangani troubleshooting hardware dan software, perakitan komputer, instalasi sistem operasi, serta perawatan perangkat.</p>
-                <div class="tag-list"><span>Troubleshooting</span><span>Perakitan PC</span><span>Instalasi OS</span></div>
-              </div>
-            </article>
-            <article class="timeline-item reveal">
-              <span class="timeline-marker"><span></span></span>
-              <div class="timeline-date">LULUSAN</div>
-              <div class="timeline-card">
-                <span class="timeline-type">PENDIDIKAN</span>
-                <h3>SMK Citra Negara</h3>
-                <p class="timeline-subtitle">Teknik Komputer dan Jaringan (TKJ)</p>
-                <p>Mempelajari dasar jaringan komputer, konfigurasi perangkat jaringan, administrasi sistem, dan pemeliharaan perangkat keras.</p>
-                <div class="tag-list"><span>Jaringan LAN</span><span>Administrasi Sistem</span><span>Hardware</span></div>
-              </div>
-            </article>
-          </div>
+      <!-- Map placeholder -->
+      <div class="location-map reveal rounded-2xl overflow-hidden shadow-lg h-72 flex items-center justify-center">
+        <div class="text-center text-darkbrown/40">
+          <div class="text-6xl mb-3">🗺️</div>
+          <p class="font-semibold">Peta Lokasi</p>
+          <p class="text-sm mt-1">Jl. Cagar Alam Gg. Damai 2, Depok</p>
+          <a href="https://maps.app.goo.gl/7EsJ3pbsPn9dCxbq7" target="_blank" rel="noopener noreferrer"
+             class="mt-4 inline-block bg-chili text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-red-700 transition-colors">
+            Buka di Google Maps
+          </a>
         </div>
-      </section>
+      </div>
 
-      <section class="section skills-section" id="skills">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow reveal">03 — YANG SAYA PELAJARI</p>
-            <h2 class="reveal">Keahlian yang <span>terus diasah.</span></h2>
-          </div>
-          <div class="skills-grid">
-            <article class="skill-card reveal">
-              <div class="skill-card-heading"><span class="skill-icon">⌘</span><div><h3>IT &amp; Networking</h3><p>Pengalaman langsung di lapangan</p></div></div>
-              <ul class="skill-list"><li>Hardware Troubleshooting</li><li>Perakitan &amp; Perawatan PC</li><li>Instalasi OS &amp; Software</li><li>Dasar Jaringan Komputer (LAN/WAN)</li></ul>
-            </article>
-            <article class="skill-card reveal">
-              <div class="skill-card-heading"><span class="skill-icon skill-icon-web">&lt;/&gt;</span><div><h3>Web &amp; Sistem Informasi</h3><p>Fondasi yang terus dikembangkan</p></div></div>
-              <ul class="skill-list"><li>HTML5 &amp; CSS3</li><li>JavaScript Dasar</li><li>Konsep Sistem Informasi</li><li>Microsoft Office</li></ul>
-            </article>
-          </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-darkbrown text-white pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-3 gap-10 mb-10">
+
+      <!-- Brand col -->
+      <div>
+        <div class="flex items-center gap-2 font-heading font-black text-2xl mb-3">
+          <span>🥟</span> Dua<span class="text-mentai">Rasa</span>
         </div>
-      </section>
-
-      <section class="section projects-section" id="projects">
-        <div class="container">
-          <div class="projects-heading">
-            <div class="section-heading">
-              <p class="eyebrow reveal">04 — HASIL BELAJAR</p>
-              <h2 class="reveal">Proyek &amp; <span>studi kasus.</span></h2>
-            </div>
-            <div class="filter-group reveal" role="group" aria-label="Filter kategori proyek">
-              <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
-              <button class="filter-button" type="button" data-filter="hardware" aria-pressed="false">Jaringan &amp; Hardware</button>
-              <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
-            </div>
-          </div>
-          <div class="project-grid">
-            <article class="project-card reveal" data-category="web">
-              <div class="project-art project-art-web"><div class="project-art-content"><span class="art-window"><i></i><i></i><i></i><b>&lt; MF /&gt;</b></span><span class="art-orbit"></span></div></div>
-              <div class="project-body"><div class="project-meta"><span>WEB DEVELOPMENT</span><span>01</span></div><h3>Website Portofolio Pribadi</h3><p>Halaman portofolio responsif untuk memperkenalkan profil, keahlian, dan perjalanan saya di dunia IT.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
-            </article>
-            <article class="project-card reveal" data-category="hardware">
-              <div class="project-art project-art-pc"><div class="project-art-content"><span class="pc-tower"><i></i><i></i><b></b></span><span class="pc-monitor"></span><span class="pc-spark">✳</span></div></div>
-              <div class="project-body"><div class="project-meta"><span>JARINGAN &amp; HARDWARE</span><span>02</span></div><h3>Dokumentasi Perbaikan &amp; Perakitan PC</h3><p>Studi kasus dan dokumentasi proses troubleshooting serta perakitan komputer selama PKL di Service Komputer AJC.</p><div class="tag-list"><span>Hardware</span><span>Dokumentasi</span><span>PKL</span></div></div>
-            </article>
-            <article class="project-card reveal" data-category="hardware">
-              <div class="project-art project-art-network"><div class="project-art-content"><span class="network-node node-a">PC</span><span class="network-node node-b">SW</span><span class="network-node node-c">PC</span><span class="network-node node-d">PC</span><svg viewBox="0 0 400 180" aria-hidden="true"><path d="M95 50 190 90 305 45M190 90l-95 48m95-48 115 48"></path></svg></div></div>
-              <div class="project-body"><div class="project-meta"><span>JARINGAN KOMPUTER</span><span>03</span></div><h3>Simulasi Topologi Jaringan</h3><p>Rancangan topologi jaringan untuk kebutuhan sekolah atau kantor kecil sebagai tugas akhir TKJ.</p><div class="tag-list"><span>Topologi LAN</span><span>Simulasi</span><span>TKJ</span></div></div>
-            </article>
-          </div>
-          <p class="project-note">Beberapa proyek merupakan studi kasus pembelajaran. Detail dan dokumentasi dapat ditambahkan seiring proyek berkembang.</p>
+        <p class="text-white/50 text-sm leading-relaxed mb-4">Dimsum Mentai Original dibuat fresh setiap hari dengan saus mentai gurih dan creamy.</p>
+        <!-- Socials -->
+        <div class="flex gap-3">
+          <a href="https://instagram.com/duarasa.id" target="_blank" rel="noopener"
+             class="w-9 h-9 bg-white/10 hover:bg-mentai rounded-xl flex items-center justify-center transition-colors text-lg" aria-label="Instagram">📸</a>
+          <a href="https://tiktok.com/@duarasa.id" target="_blank" rel="noopener"
+             class="w-9 h-9 bg-white/10 hover:bg-mentai rounded-xl flex items-center justify-center transition-colors text-lg" aria-label="TikTok">🎵</a>
+          <a href="https://wa.me/628811419600" target="_blank" rel="noopener"
+             class="w-9 h-9 bg-white/10 hover:bg-green-500 rounded-xl flex items-center justify-center transition-colors text-lg" aria-label="WhatsApp">💬</a>
         </div>
-      </section>
+      </div>
 
-      <section class="section contact-section" id="contact">
-        <div class="container">
-          <div class="section-heading centered">
-            <p class="eyebrow reveal">05 — MARI TERHUBUNG</p>
-            <h2 class="reveal">Punya kesempatan atau <span>ide menarik?</span></h2>
-            <p class="section-intro reveal">Saya terbuka untuk berdiskusi, berkolaborasi, atau mengenal peluang magang dan kerja.</p>
-          </div>
-          <div class="contact-grid">
-            <div class="contact-info reveal">
-              <h3>Kontak langsung</h3>
-              <p>Pilih cara yang paling nyaman untuk menghubungi saya.</p>
-              <a class="contact-link" href="mailto:firzamirawi3@gmail.com"><span class="contact-link-icon">@</span><span><small>EMAIL</small>firzamirawi3@gmail.com</span><span class="contact-arrow">↗</span></a>
-              <a class="contact-link" href="https://wa.me/628811419600" target="_blank" rel="noreferrer"><span class="contact-link-icon">◉</span><span><small>WHATSAPP</small>08811419600</span><span class="contact-arrow">↗</span></a>
-              <a class="contact-link" href="https://instagram.com/frzaaa0" target="_blank" rel="noreferrer"><span class="contact-link-icon"><svg class="contact-social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" class="instagram-dot"></circle></svg></span><span><small>INSTAGRAM</small>@frzaaa0</span><span class="contact-arrow">↗</span></a>
-              <a class="contact-link" href="https://www.linkedin.com/in/username" target="_blank" rel="noreferrer"><span class="contact-link-icon">in</span><span><small>LINKEDIN</small>linkedin.com/in/username</span><span class="contact-arrow">↗</span></a>
-              <a class="contact-link" href="https://github.com/username" target="_blank" rel="noreferrer"><span class="contact-link-icon">⌘</span><span><small>GITHUB</small>github.com/username</span><span class="contact-arrow">↗</span></a>
-              <p class="edit-note">Tautan LinkedIn dan GitHub masih berupa placeholder.</p>
-            </div>
-            <form class="contact-form reveal" id="contact-form">
-              <h3>Kirim pesan</h3>
-              <p>Isi formulir ini untuk membuka aplikasi email dengan pesan Anda.</p>
-              <label for="name">Nama</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Nama lengkap" required minlength="2">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
-              <label for="message">Pesan</label>
-              <textarea id="message" name="message" rows="4" placeholder="Ceritakan kebutuhan atau ide Anda..." required minlength="10"></textarea>
-              <button class="button button-primary form-submit" type="submit">Siapkan email <span aria-hidden="true">↗</span></button>
-              <p class="form-status" id="form-status" aria-live="polite"></p>
-            </form>
-          </div>
+      <!-- Menu col -->
+      <div>
+        <h4 class="font-bold text-sm text-white/70 uppercase tracking-widest mb-4">Menu Favorit</h4>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li><a href="#menu" class="hover:text-mentai transition-colors">Paket 4 pcs + free drink – Rp 16.000</a></li>
+          <li><a href="#menu" class="hover:text-mentai transition-colors">Dimsum Mentai Original (4 pcs) – Rp 7.000</a></li>
+          <li><a href="#menu" class="hover:text-mentai transition-colors">Es Leci – Rp 5.000</a></li>
+          <li><a href="#menu" class="hover:text-mentai transition-colors">Es Jeruk – Rp 5.000</a></li>
+        </ul>
+      </div>
+
+      <!-- Info col -->
+      <div>
+        <h4 class="font-bold text-sm text-white/70 uppercase tracking-widest mb-4">Informasi</h4>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li class="flex gap-2"><span>📍</span> Jl. Cagar Alam Gg. Damai 2, Depok</li>
+          <li class="flex gap-2"><span>🕐</span> Buka Setiap Hari 09.00 – 22.00</li>
+          <li class="flex gap-2"><span>📱</span> @duarasa.id (Instagram &amp; TikTok)</li>
+          <li class="flex gap-2"><span>💬</span> 08811419600 (WA)</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/30">
+      <p>© 2026 Dua Rasa. Semua hak dilindungi.</p>
+      <p>Dibuat dengan ❤️ untuk para pencinta kuliner Indonesia</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     CART SLIDE-OVER PANEL
+═══════════════════════════════════════════ -->
+
+<!-- Overlay backdrop -->
+<div id="cart-overlay" class="fixed inset-0 bg-darkbrown/50 z-[60] opacity-0 pointer-events-none backdrop-blur-sm" onclick="closeCart()"></div>
+
+<!-- Cart panel -->
+<div id="cart-panel"
+     class="fixed top-0 right-0 h-full w-full max-w-sm bg-cream z-[70] shadow-2xl flex flex-col"
+     style="transform: translateX(100%);">
+
+  <!-- Cart header -->
+  <div class="flex items-center justify-between px-5 py-4 border-b border-orange-100 bg-white">
+    <h2 class="font-heading font-black text-lg text-darkbrown flex items-center gap-2">
+      🛒 Keranjang Belanja
+      <span id="cart-count-label" class="bg-chili text-white text-xs font-black px-2 py-0.5 rounded-full">0 item</span>
+    </h2>
+    <button onclick="closeCart()" class="p-2 rounded-xl bg-orange-100 hover:bg-orange-200 transition-colors" aria-label="Tutup">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-darkbrown" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Cart items (scrollable) -->
+  <div id="cart-items" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+    <!-- Empty state -->
+    <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-center py-16">
+      <div class="text-6xl mb-4">🛒</div>
+      <p class="font-bold text-darkbrown/50">Keranjangmu masih kosong</p>
+      <p class="text-sm text-darkbrown/40 mt-1">Yuk tambahkan dimsum favoritmu!</p>
+      <button onclick="closeCart(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})"
+              class="mt-5 bg-chili text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-red-700 transition-colors">
+        Lihat Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Order form & total (always visible) -->
+  <div class="bg-white border-t border-orange-100 px-5 py-4 space-y-3" id="cart-footer">
+    <!-- Total -->
+    <div class="flex items-center justify-between">
+      <span class="font-bold text-sm text-darkbrown/70">Total Pesanan:</span>
+      <span id="cart-total" class="font-heading font-black text-xl text-chili">Rp 0</span>
+    </div>
+
+    <!-- Form -->
+    <div class="space-y-2.5" id="order-form-fields">
+      <div>
+        <label class="text-xs font-bold text-darkbrown/60 uppercase tracking-wide">Nama Pemesan</label>
+        <input id="order-name" type="text" placeholder="Masukkan nama kamu..."
+               class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-orange-200 bg-cream text-sm text-darkbrown focus:outline-none focus:ring-2 focus:ring-chili/40 focus:border-chili transition"/>
+      </div>
+      <div>
+        <label class="text-xs font-bold text-darkbrown/60 uppercase tracking-wide">Metode Pengambilan</label>
+        <select id="order-method"
+                class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-orange-200 bg-cream text-sm text-darkbrown focus:outline-none focus:ring-2 focus:ring-chili/40 focus:border-chili transition">
+          <option value="Ambil di Tempat">🏪 Ambil di Tempat (Dine-in/Takeaway)</option>
+          <option value="Delivery">🛵 Delivery ke Alamat</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs font-bold text-darkbrown/60 uppercase tracking-wide">Alamat / Catatan Pesanan</label>
+        <textarea id="order-note" rows="2" placeholder="Alamat/catatan pesanan. Untuk paket, tulis pilihan free drink: Es Leci atau Es Jeruk"
+                  class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-orange-200 bg-cream text-sm text-darkbrown focus:outline-none focus:ring-2 focus:ring-chili/40 focus:border-chili transition resize-none"></textarea>
+        <p class="text-[10px] text-mentai font-semibold mt-1">💡 Untuk paket 4 pcs, tulis pilihan minuman gratis di catatan.</p>
+      </div>
+    </div>
+
+    <!-- Checkout button -->
+    <button id="checkout-btn" onclick="checkoutWhatsApp()"
+            class="w-full bg-green-500 hover:bg-green-600 text-white font-black py-3.5 rounded-2xl shadow-lg shadow-green-500/30 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100"
+            disabled>
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.86L.057 23.57a.5.5 0 00.611.611l5.763-1.509A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.967 0-3.805-.538-5.385-1.473l-.385-.23-3.993 1.045 1.062-3.88-.252-.402A9.961 9.961 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+      </svg>
+      Checkout via WhatsApp
+    </button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TOAST NOTIFICATION
+═══════════════════════════════════════════ -->
+<div id="toast"
+     class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-darkbrown text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-xl z-[80] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none flex items-center gap-2 whitespace-nowrap">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg">Item ditambahkan!</span>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+/* ────────────────────────────────────────────────────────
+   THEME
+──────────────────────────────────────────────────────── */
+const savedTheme = localStorage.getItem('dua-rasa-theme');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  const icon = document.getElementById('theme-icon');
+  const toggle = document.getElementById('theme-toggle');
+  if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+  if (toggle) toggle.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+  localStorage.setItem('dua-rasa-theme', theme);
+}
+
+applyTheme(initialTheme);
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+  applyTheme(nextTheme);
+});
+
+/* ────────────────────────────────────────────────────────
+   CART STATE
+──────────────────────────────────────────────────────── */
+let cart = []; // Array of { id, name, price, qty }
+
+function findItem(id) {
+  return cart.find(item => item.id === id);
+}
+
+/* ────────────────────────────────────────────────────────
+   TOAST
+──────────────────────────────────────────────────────── */
+let toastTimer = null;
+function showToast(msg, icon = '✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').textContent = icon;
+  t.classList.remove('opacity-0', 'translate-y-4');
+  t.classList.add('opacity-100', 'translate-y-0');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.classList.add('opacity-0', 'translate-y-4');
+    t.classList.remove('opacity-100', 'translate-y-0');
+  }, 2500);
+}
+
+/* ────────────────────────────────────────────────────────
+   ADD TO CART
+──────────────────────────────────────────────────────── */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.add-to-cart');
+  if (!btn) return;
+
+  const id    = btn.dataset.id;
+  const name  = btn.dataset.name;
+  const price = parseInt(btn.dataset.price, 10);
+  const unitLabel = btn.dataset.unitLabel || 'pcs';
+
+  const existing = findItem(id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, name, price, unitLabel, qty: 1 });
+  }
+
+  renderCart();
+  showToast(`"${name}" ditambahkan! 🥟`, '✅');
+
+  // Animate button briefly
+  btn.textContent = '✓ Ditambahkan!';
+  btn.classList.add('bg-green-500', '!bg-green-500');
+  btn.classList.remove('bg-chili');
+  setTimeout(() => {
+    btn.textContent = '+ Tambah';
+    btn.classList.remove('bg-green-500', '!bg-green-500');
+    btn.classList.add('bg-chili');
+  }, 1000);
+});
+
+/* ────────────────────────────────────────────────────────
+   RENDER CART
+──────────────────────────────────────────────────────── */
+function formatRp(n) {
+  return 'Rp ' + n.toLocaleString('id-ID');
+}
+
+function renderCart() {
+  const container  = document.getElementById('cart-items');
+  const emptyEl    = document.getElementById('cart-empty');
+  const totalEl    = document.getElementById('cart-total');
+  const badge      = document.getElementById('cart-badge');
+  const countLabel = document.getElementById('cart-count-label');
+  const checkoutBtn= document.getElementById('checkout-btn');
+
+  const totalQty   = cart.reduce((s, i) => s + i.qty, 0);
+  const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  // Badge
+  if (totalQty > 0) {
+    badge.textContent = totalQty;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+
+  countLabel.textContent = totalQty + ' item';
+  totalEl.textContent    = formatRp(totalPrice);
+  checkoutBtn.disabled   = cart.length === 0;
+
+  // Clear existing items (keep empty state element)
+  const existingRows = container.querySelectorAll('.cart-row');
+  existingRows.forEach(r => r.remove());
+
+  if (cart.length === 0) {
+    emptyEl.classList.remove('hidden');
+    return;
+  }
+
+  emptyEl.classList.add('hidden');
+
+  cart.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'cart-row bg-white rounded-2xl p-3.5 shadow-sm flex gap-3 items-start';
+    row.innerHTML = `
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-sm text-darkbrown leading-tight truncate">${item.name}</p>
+        <p class="text-chili font-black text-sm mt-0.5">${formatRp(item.price)} / ${item.unitLabel || 'pcs'}</p>
+      </div>
+      <div class="flex flex-col items-end gap-2">
+        <button onclick="removeItem('${item.id}')" class="text-xs text-darkbrown/30 hover:text-chili transition-colors" aria-label="Hapus item">✕</button>
+        <div class="flex items-center gap-1.5">
+          <button onclick="changeQty('${item.id}', -1)"
+                  class="qty-btn w-7 h-7 rounded-lg bg-orange-100 text-darkbrown font-black text-base flex items-center justify-center">−</button>
+          <span class="font-black text-darkbrown text-sm w-6 text-center">${item.qty}</span>
+          <button onclick="changeQty('${item.id}', 1)"
+                  class="qty-btn w-7 h-7 rounded-lg bg-orange-100 text-darkbrown font-black text-base flex items-center justify-center">+</button>
         </div>
-      </section>
-    </main>
+        <p class="text-xs text-darkbrown/50 font-semibold">${formatRp(item.price * item.qty)}</p>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+}
 
-    <footer class="site-footer">
-      <div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">MF</span><span>Muhammad Firza</span></a><p>Dirancang dengan rasa ingin tahu <span aria-hidden="true">✳</span> © <span id="current-year">2026</span> Muhammad Firza</p><a class="back-top" href="#home">Kembali ke atas ↑</a></div>
-    </footer>
-  </body>
+/* ────────────────────────────────────────────────────────
+   QTY CHANGE & REMOVE
+──────────────────────────────────────────────────────── */
+function changeQty(id, delta) {
+  const item = findItem(id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(i => i.id !== id);
+  }
+  renderCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(i => i.id !== id);
+  renderCart();
+  showToast('Item dihapus dari keranjang', '🗑️');
+}
+
+/* ────────────────────────────────────────────────────────
+   CART OPEN / CLOSE
+──────────────────────────────────────────────────────── */
+function openCart() {
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-overlay').classList.remove('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('cart-overlay').classList.add('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('cart-toggle').addEventListener('click', openCart);
+
+/* ────────────────────────────────────────────────────────
+   CHECKOUT WHATSAPP
+──────────────────────────────────────────────────────── */
+function checkoutWhatsApp() {
+  if (cart.length === 0) {
+    showToast('Keranjang masih kosong!', '⚠️');
+    return;
+  }
+
+  const name   = document.getElementById('order-name').value.trim() || 'Pelanggan';
+  const method = document.getElementById('order-method').value;
+  const note   = document.getElementById('order-note').value.trim();
+  const total  = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  let lines = [`Halo *Dua Rasa!* 🥟🔥\n`];
+  lines.push(`Saya mau pesan:\n`);
+  cart.forEach(item => {
+    lines.push(`• *${item.name}* x${item.qty} = ${formatRp(item.price * item.qty)}`);
+  });
+  lines.push(`\n*Total: ${formatRp(total)}*`);
+  lines.push(`\n📋 *Detail Pesanan:*`);
+  lines.push(`Nama: ${name}`);
+  lines.push(`Metode: ${method}`);
+  if (note) lines.push(`Catatan: ${note}`);
+  lines.push(`\nTerima kasih! 🙏`);
+
+  const message = lines.join('\n');
+  const encoded = encodeURIComponent(message);
+  window.open(`https://wa.me/628811419600?text=${encoded}`, '_blank', 'noopener');
+}
+
+/* ────────────────────────────────────────────────────────
+   MENU FILTER
+──────────────────────────────────────────────────────── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    // Update active state
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('active');
+      b.classList.add('bg-orange-100');
+      b.classList.remove('bg-chili', 'text-white');
+    });
+    this.classList.add('active');
+    this.classList.remove('bg-orange-100');
+
+    const filter = this.dataset.filter;
+    document.querySelectorAll('#menu-grid [data-category]').forEach(card => {
+      if (filter === 'semua' || card.dataset.category === filter) {
+        card.style.display = '';
+        card.style.animation = 'fadeIn .3s ease';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+/* ────────────────────────────────────────────────────────
+   NAVBAR SCROLL EFFECT
+──────────────────────────────────────────────────────── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 10) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+}, { passive: true });
+
+/* ────────────────────────────────────────────────────────
+   MOBILE MENU
+──────────────────────────────────────────────────────── */
+document.getElementById('hamburger').addEventListener('click', () => {
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.toggle('open');
+});
+
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+/* ────────────────────────────────────────────────────────
+   SCROLL REVEAL
+──────────────────────────────────────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ────────────────────────────────────────────────────────
+   INIT
+──────────────────────────────────────────────────────── */
+renderCart();
+</script>
+
+</body>
 </html>
